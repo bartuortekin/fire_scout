@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+  Runtime "new obstacle" for the Nav2 avoidance test. NOT part of firescout_nav_world.sdf:
+  spawn it only after the map has been saved (see firescout_navigation/README.md).
+  0.4 x 0.4 x 0.6 m, taller than the LiDAR scan height (~0.32 m). Pose comes from the spawn command.
+-->
+<sdf version="1.9">
+  <model name="new_obstacle">
+    <static>true</static>
+    <link name="link">
+      <pose>0 0 0.3 0 0 0</pose>
+      <collision name="collision"><geometry><box><size>0.4 0.4 0.6</size></box></geometry></collision>
+      <visual name="visual">
+        <geometry><box><size>0.4 0.4 0.6</size></box></geometry>
+        <material><diffuse>1.0 0.45 0.0 1</diffuse><ambient>1.0 0.45 0.0 1</ambient><emissive>0.3 0.12 0 1</emissive></material>
+      </visual>
+    </link>
+  </model>
+</sdf>
