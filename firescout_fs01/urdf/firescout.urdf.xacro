@@ -3,6 +3,9 @@
   <!-- Coordinate convention: X forward, Y left, Z upward. Origin at floor. -->
   <xacro:property name="wheel_r" value="0.07"/>
   <xacro:property name="wheel_sep" value="0.31"/>
+  <!-- Effective DiffDrive separation, calibrated in Gazebo: in-place turns were ~12.5% larger
+       than 0.31 m predicts (contact at the inner wheel edges, 0.31 - 0.035). Geometry keeps 0.31. -->
+  <xacro:property name="diff_drive_wheel_sep" value="0.275"/>
   <material name="red"><color rgba="0.73 0.10 0.10 1"/></material>
   <material name="black"><color rgba="0.10 0.12 0.15 1"/></material>
   <material name="yellow"><color rgba="0.98 0.68 0.05 1"/></material>
@@ -51,8 +54,10 @@
   <gazebo>
     <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
       <left_joint>left_wheel_joint</left_joint><right_joint>right_wheel_joint</right_joint>
-      <wheel_separation>${wheel_sep}</wheel_separation><wheel_radius>${wheel_r}</wheel_radius>
+      <wheel_separation>${diff_drive_wheel_sep}</wheel_separation><wheel_radius>${wheel_r}</wheel_radius>
       <topic>/cmd_vel</topic><odom_topic>/odom</odom_topic><tf_topic>/tf</tf_topic><odom_publish_frequency>30</odom_publish_frequency>
+      <!-- Final: explicit frame names; otherwise Gazebo prefixes them with the model name. -->
+      <frame_id>odom</frame_id><child_frame_id>base_link</child_frame_id>
     </plugin>
     <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"><topic>/joint_states</topic></plugin>
   </gazebo>

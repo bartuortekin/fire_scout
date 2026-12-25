@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>firescout_navigation</name>
+  <version>0.1.0</version>
+  <description>FireScout final project: shared simulation, SLAM mapping, AMCL localization and Nav2 navigation.</description>
+  <maintainer email="student@example.com">Project Team</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- Robot model and shared simulation -->
+  <exec_depend>firescout_fs01</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <!-- Mapping -->
+  <exec_depend>slam_toolbox</exec_depend>
+
+  <!-- Localization and navigation -->
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>nav2_amcl</exec_depend>
+  <exec_depend>nav2_lifecycle_manager</exec_depend>
+  <exec_depend>nav2_navfn_planner</exec_depend>
+  <exec_depend>nav2_dwb_controller</exec_depend>
+
+  <!-- Manual driving -->
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
