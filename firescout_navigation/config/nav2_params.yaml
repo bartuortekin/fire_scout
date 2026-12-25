@@ -233,6 +233,7 @@ local_costmap:
 global_costmap:
   global_costmap:
     ros__parameters:
+      initial_transform_timeout: 180.0
       update_frequency: 2.0
       publish_frequency: 1.0
       global_frame: map
