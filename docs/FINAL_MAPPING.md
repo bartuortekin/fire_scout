@@ -9,9 +9,10 @@ Sorumlu: Ahmet Alp Tiftik · Dal: `feature/final-mapping`
 | `firescout_navigation/config/slam_params.yaml` | SLAM Toolbox (online async, mapping modu) parametreleri |
 | `firescout_navigation/launch/mapping.launch.py` | `sim.launch.py` (dünya + robot) + SLAM Toolbox + RViz |
 | `firescout_navigation/rviz/mapping.rviz` | Harita, LiDAR, robot modeli ve TF görünümü (sabit frame `map`) |
+| `firescout_navigation/maps/firescout_map.pgm` + `.yaml` | `firescout_nav_world` haritası, 0.05 m/hücre, 239 × 199 hücre |
+| `evidence/final/mapping/` | RViz'de haritalama görüntüsü ve kayıtlı haritanın PNG'si |
 
-`mapping.launch.py`, `firescout_navigation` paketinin iskeletine ve `sim.launch.py`'ye
-(`feature/final-base`, Bartu) bağlıdır; o dal main'e girmeden bu dal tek başına derlenmez.
+`mapping.launch.py`, Bartu'nun `sim.launch.py` dosyasını çağırır (dünya + robot + köprü).
 
 ## Çalıştırma
 
@@ -24,6 +25,11 @@ Sorumlu: Ahmet Alp Tiftik · Dal: `feature/final-mapping`
 4. Haritayı kaydet (paket kaynağındaki `maps/` klasörüne):
    `ros2 run nav2_map_server map_saver_cli -f firescout_navigation/maps/firescout_map --ros-args -p use_sim_time:=true`
    Çıktı: `firescout_map.pgm` + `firescout_map.yaml` (görüntü yolu göreli yazılır).
+5. **Harita frame'ini dünyaya hizala:** SLAM, `map` frame'ini robotun başladığı noktaya koyar
+   (dünyada `(-4.8, 0)`). Kaydettikten sonra `.yaml` içindeki `origin` x değerinden 4.8 çıkar
+   (bu haritada `-1.155` → `-5.955`). Böylece `map` = Gazebo dünya koordinatları olur: Nav2
+   hedefleri, yeni engel konumu ve README'deki koordinatlar aynen kullanılır. AMCL'ye verilecek
+   doğru başlangıç konumu `(-4.8, 0, 0)`.
 
 ## Değiştirilen parametreler ve nedenleri
 
@@ -45,18 +51,29 @@ Başlangıç noktası: SLAM Toolbox 2.10 `mapper_params_online_async.yaml`.
 
 Loop closure açık bırakıldı (`do_loop_closing: true`); çözünürlük 0.05 m.
 
-## Test (24 Aralık 2026, native, geçici altyapıyla)
+## Test
 
-Bartu'nun temel dalı henüz hazır olmadığı için repoya girmeyen geçici bir `sim.launch.py` ile
-denendi: vize dünyası, DiffDrive frame adları `odom`/`base_link`, `/odom` ve `/tf` köprüsü.
+### 25 Aralık 2026, native, `firescout_nav_world` (son harita)
 
-- `mapping.launch.py` dünya, robot, SLAM Toolbox ve RViz'i açtı; tek köprü, tek SLAM düğümü.
-- TF zinciri `map → odom → base_link → lidar_link` tam.
-- Harita RViz'de canlı büyüdü; `map_saver_cli` ile `.pgm` + `.yaml` kaydedildi, duvarlar dik açılı.
-- Başlangıç şeridinde yerinde dönüşlü kısa bir turdan sonra SLAM konumu gerçek konumdan
-  ≈ 6 cm ve ≈ 0.002 rad farklı (Gazebo gerçek pozuyla karşılaştırma).
+- `mapping.launch.py sim_mode:=native`: dünya, robot, SLAM Toolbox ve RViz açıldı; TF zinciri
+  `map → odom → base_link → lidar_link` tam.
+- Robot `/cmd_vel` ile tüm odalarda dolaştırıldı (A, C, B, D; koridor iki yönde) ve
+  başlangıç noktasına döndürüldü (döngü kapatma). Tur ≈ 10 dakika.
+- Tur sonunda SLAM konumu ile Gazebo gerçek konumu arasındaki fark: **≈ 8 mm, 0.003 rad**.
+- Haritada 4 oda, koridor, 4 kapı ve tüm eşyalar görünüyor; duvarlar düz ve dik açılı
+  (`evidence/final/mapping/`).
+- Aynı harita navigasyonda denendi (Tuana'nın dalıyla birlikte): AMCL başlangıç `(-4.8, 0, 0)`,
+  yeni engel koridorda `(0.5, -0.35)`, üç hedef (Oda B, D, C) sırayla başarılı, hedef hatası
+  5–15 cm; 0.7 m yanlış verilen başlangıç konumu yerinde dönüşten sonra 5 cm'ye düzeldi.
 
-## Temel dala ilişkin bulgular (Bartu'ya)
+### 24 Aralık 2026, native, geçici altyapı (vize dünyası)
+
+Temel dal hazır olmadan önce geçici bir `sim.launch.py` ile denendi: harita RViz'de canlı
+büyüdü ve kaydedildi; kısa bir turdan sonra SLAM konum hatası ≈ 6 cm.
+
+## Temel dala ilişkin bulgular
+
+(2. madde temel dalda `wheel_separation` 0.275 ile çözüldü. 1. madde kurulum için hâlâ geçerli.)
 
 1. **Docker imajı:** Yeni SLAM Toolbox/Nav2 paketleri, temel imajdaki eski ROS çekirdek
    kütüphaneleriyle açılmıyor (`undefined symbol: has_buffer_fields_std_msgs__msg__Header`).
