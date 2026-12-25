@@ -113,6 +113,7 @@ ayrıdır. Testler sonunda hareket kapatıldı ve robot başlangıç konumuna d�
 ## Proje yapısı ve dokümantasyon
 
 - `firescout_fs01/` — ROS paketi, robot modeli, dünya, monitor'lar, FSM ve testler
+- `firescout_navigation/` — Final projesi: ortak simülasyon, SLAM, AMCL ve Nav2 ([kurulum ve çalıştırma](firescout_navigation/README.md))
 - `docs/` — Sensör/demo rehberleri ve doğrulama notları
 - `evidence/` — Seçilmiş test kanıtları; büyük yerel arşivlerin tamamı Git'e dahil değildir
 - `backups/` — Önceki sürümlerin yedekleri

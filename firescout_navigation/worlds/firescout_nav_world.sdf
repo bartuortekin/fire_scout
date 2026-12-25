@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!--
+  FireScout final navigation world (12 x 10 m).
+  Layout (x: -6..6 west->east, y: -5..5 south->north):
+    Room A  control room     x -6..-1, y  1..5  (5 x 4)   door x -4.2..-3.0
+    Room B  production hall  x -1..6,  y  1..5  (7 x 4)   door x  2.0..3.2
+    Corridor                 x -6..6,  y -1..1  (clear width ~1.85 m)
+    Room C  storage          x -6..2,  y -5..-1 (8 x 4)   door x -2.2..-1.0
+    Room D  pump room        x  2..6,  y -5..-1 (4 x 4)   door x  3.6..4.8
+  Rooms differ in size, door position and furniture so AMCL cannot confuse them.
+  Walls 1.0 m high; every obstacle >= 0.6 m (LiDAR scans at ~0.32 m). No ramps or bumps.
+  The runtime "new obstacle" is NOT in this file (see worlds/new_obstacle.sdf).
+-->
+<sdf version="1.9"><world name="firescout_nav_world">
+  <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+  <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+  <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+  <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+  <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+  <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+  <gravity>0 0 -9.81</gravity>
+  <light name="sun" type="directional"><pose>0 0 10 0 0 0</pose><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.1 0.1 0.1 1</specular><direction>-0.4 -0.5 -1</direction></light>
+
+  <model name="floor"><static>true</static><pose>0 0 -0.05 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>12.5 10.5 0.1</size></box></geometry></collision><visual name="visual"><geometry><box><size>12.5 10.5 0.1</size></box></geometry><material><diffuse>0.62 0.65 0.67 1</diffuse><ambient>0.62 0.65 0.67 1</ambient></material></visual></link></model>
+
+  <!-- Outer walls -->
+  <model name="wall_north"><static>true</static><pose>0 5 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>12.15 0.15 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>12.15 0.15 1.0</size></box></geometry><material><diffuse>0.35 0.4 0.45 1</diffuse><ambient>0.35 0.4 0.45 1</ambient></material></visual></link></model>
+  <model name="wall_south"><static>true</static><pose>0 -5 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>12.15 0.15 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>12.15 0.15 1.0</size></box></geometry><material><diffuse>0.35 0.4 0.45 1</diffuse><ambient>0.35 0.4 0.45 1</ambient></material></visual></link></model>
+  <model name="wall_west"><static>true</static><pose>-6 0 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>0.15 10.15 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.15 10.15 1.0</size></box></geometry><material><diffuse>0.35 0.4 0.45 1</diffuse><ambient>0.35 0.4 0.45 1</ambient></material></visual></link></model>
+  <model name="wall_east"><static>true</static><pose>6 0 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>0.15 10.15 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.15 10.15 1.0</size></box></geometry><material><diffuse>0.35 0.4 0.45 1</diffuse><ambient>0.35 0.4 0.45 1</ambient></material></visual></link></model>
+
+  <!-- Corridor north wall (y = 1), doors to Room A (x -4.2..-3.0) and Room B (x 2.0..3.2) -->
+  <model name="corr_n_1"><static>true</static><pose>-5.1 1 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>1.8 0.15 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>1.8 0.15 1.0</size></box></geometry><material><diffuse>0.55 0.55 0.5 1</diffuse><ambient>0.55 0.55 0.5 1</ambient></material></visual></link></model>
+  <model name="corr_n_2"><static>true</static><pose>-0.5 1 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>5.0 0.15 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>5.0 0.15 1.0</size></box></geometry><material><diffuse>0.55 0.55 0.5 1</diffuse><ambient>0.55 0.55 0.5 1</ambient></material></visual></link></model>
+  <model name="corr_n_3"><static>true</static><pose>4.6 1 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>2.8 0.15 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>2.8 0.15 1.0</size></box></geometry><material><diffuse>0.55 0.55 0.5 1</diffuse><ambient>0.55 0.55 0.5 1</ambient></material></visual></link></model>
+
+  <!-- Corridor south wall (y = -1), doors to Room C (x -2.2..-1.0) and Room D (x 3.6..4.8) -->
+  <model name="corr_s_1"><static>true</static><pose>-4.1 -1 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>3.8 0.15 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>3.8 0.15 1.0</size></box></geometry><material><diffuse>0.55 0.55 0.5 1</diffuse><ambient>0.55 0.55 0.5 1</ambient></material></visual></link></model>
+  <model name="corr_s_2"><static>true</static><pose>1.3 -1 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>4.6 0.15 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>4.6 0.15 1.0</size></box></geometry><material><diffuse>0.55 0.55 0.5 1</diffuse><ambient>0.55 0.55 0.5 1</ambient></material></visual></link></model>
+  <model name="corr_s_3"><static>true</static><pose>5.4 -1 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>1.2 0.15 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>1.2 0.15 1.0</size></box></geometry><material><diffuse>0.55 0.55 0.5 1</diffuse><ambient>0.55 0.55 0.5 1</ambient></material></visual></link></model>
+
+  <!-- Room dividers -->
+  <model name="divider_ab"><static>true</static><pose>-1 3 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>0.15 4.0 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.15 4.0 1.0</size></box></geometry><material><diffuse>0.35 0.4 0.45 1</diffuse><ambient>0.35 0.4 0.45 1</ambient></material></visual></link></model>
+  <model name="divider_cd"><static>true</static><pose>2 -3 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>0.15 4.0 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.15 4.0 1.0</size></box></geometry><material><diffuse>0.35 0.4 0.45 1</diffuse><ambient>0.35 0.4 0.45 1</ambient></material></visual></link></model>
+
+  <!-- Room A: control room (desk, cabinet, pillar) -->
+  <model name="a_desk"><static>true</static><pose>-4.6 4.3 0.375 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>1.6 0.7 0.75</size></box></geometry></collision><visual name="visual"><geometry><box><size>1.6 0.7 0.75</size></box></geometry><material><diffuse>0.45 0.32 0.2 1</diffuse><ambient>0.45 0.32 0.2 1</ambient></material></visual></link></model>
+  <model name="a_cabinet"><static>true</static><pose>-5.6 2.4 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>0.5 1.2 1.0</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.5 1.2 1.0</size></box></geometry><material><diffuse>0.25 0.3 0.35 1</diffuse><ambient>0.25 0.3 0.35 1</ambient></material></visual></link></model>
+  <model name="a_pillar"><static>true</static><pose>-2.3 3.2 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><cylinder><radius>0.2</radius><length>1.0</length></cylinder></geometry></collision><visual name="visual"><geometry><cylinder><radius>0.2</radius><length>1.0</length></cylinder></geometry><material><diffuse>0.7 0.7 0.7 1</diffuse><ambient>0.7 0.7 0.7 1</ambient></material></visual></link></model>
+
+  <!-- Room B: production hall (tank, crate, L-shaped shelving) -->
+  <model name="b_tank"><static>true</static><pose>0.4 3.4 0.5 0 0 0</pose><link name="link"><collision name="collision"><geometry><cylinder><radius>0.45</radius><length>1.0</length></cylinder></geometry></collision><visual name="visual"><geometry><cylinder><radius>0.45</radius><length>1.0</length></cylinder></geometry><material><diffuse>0.77 0.16 0.12 1</diffuse><ambient>0.77 0.16 0.12 1</ambient></material></visual></link></model>
+  <model name="b_crate"><static>true</static><pose>-0.2 1.9 0.35 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>0.7 0.7 0.7</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.7 0.7 0.7</size></box></geometry><material><diffuse>0.48 0.43 0.36 1</diffuse><ambient>0.48 0.43 0.36 1</ambient></material></visual></link></model>
+  <model name="b_shelf_long"><static>true</static><pose>4.2 4.6 0.4 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>2.2 0.45 0.8</size></box></geometry></collision><visual name="visual"><geometry><box><size>2.2 0.45 0.8</size></box></geometry><material><diffuse>0.3 0.45 0.3 1</diffuse><ambient>0.3 0.45 0.3 1</ambient></material></visual></link></model>
+  <model name="b_shelf_short"><static>true</static><pose>5.6 3.0 0.4 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>0.45 1.4 0.8</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.45 1.4 0.8</size></box></geometry><material><diffuse>0.3 0.45 0.3 1</diffuse><ambient>0.3 0.45 0.3 1</ambient></material></visual></link></model>
+
+  <!-- Room C: storage (two shelf rows, crate, barrel) -->
+  <model name="c_shelf_1"><static>true</static><pose>-4.3 -2.4 0.45 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>2.6 0.5 0.9</size></box></geometry></collision><visual name="visual"><geometry><box><size>2.6 0.5 0.9</size></box></geometry><material><diffuse>0.3 0.35 0.55 1</diffuse><ambient>0.3 0.35 0.55 1</ambient></material></visual></link></model>
+  <model name="c_shelf_2"><static>true</static><pose>-4.3 -3.8 0.45 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>2.6 0.5 0.9</size></box></geometry></collision><visual name="visual"><geometry><box><size>2.6 0.5 0.9</size></box></geometry><material><diffuse>0.3 0.35 0.55 1</diffuse><ambient>0.3 0.35 0.55 1</ambient></material></visual></link></model>
+  <model name="c_crate"><static>true</static><pose>0.8 -4.1 0.35 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>0.8 0.8 0.7</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.8 0.8 0.7</size></box></geometry><material><diffuse>0.48 0.43 0.36 1</diffuse><ambient>0.48 0.43 0.36 1</ambient></material></visual></link></model>
+  <model name="c_barrel"><static>true</static><pose>-0.6 -3.0 0.45 0 0 0</pose><link name="link"><collision name="collision"><geometry><cylinder><radius>0.25</radius><length>0.9</length></cylinder></geometry></collision><visual name="visual"><geometry><cylinder><radius>0.25</radius><length>0.9</length></cylinder></geometry><material><diffuse>0.2 0.5 0.6 1</diffuse><ambient>0.2 0.5 0.6 1</ambient></material></visual></link></model>
+
+  <!-- Room D: pump room (pump, control box) -->
+  <model name="d_pump"><static>true</static><pose>4.6 -3.6 0.4 0 0 0</pose><link name="link"><collision name="collision"><geometry><cylinder><radius>0.35</radius><length>0.8</length></cylinder></geometry></collision><visual name="visual"><geometry><cylinder><radius>0.35</radius><length>0.8</length></cylinder></geometry><material><diffuse>0.85 0.55 0.1 1</diffuse><ambient>0.85 0.55 0.1 1</ambient></material></visual></link></model>
+  <model name="d_box"><static>true</static><pose>2.6 -4.3 0.3 0 0 0</pose><link name="link"><collision name="collision"><geometry><box><size>0.6 0.9 0.6</size></box></geometry></collision><visual name="visual"><geometry><box><size>0.6 0.9 0.6</size></box></geometry><material><diffuse>0.25 0.3 0.35 1</diffuse><ambient>0.25 0.3 0.35 1</ambient></material></visual></link></model>
+</world></sdf>
