@@ -1,0 +1,51 @@
+// FireScout final system, MAPPING mode (mapping.launch.py).
+// Render: dot -Tpng -Gdpi=130 system_mapping.dot -o system_mapping.png
+// Verified on 2026-12-26 with `ros2 node info` / `ros2 topic info -v` while mapping.launch.py ran (native).
+// Edge labels are topics (message type in brackets). TF: dotted green edges.
+digraph mapping {
+  rankdir=TB; newrank=true;
+  graph [fontname="Helvetica", nodesep=0.5, ranksep=0.6, label="FireScout - Mapping mode (mapping.launch.py)", labelloc=t, fontsize=16];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled"];
+  edge  [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  teleop [label="teleop_twist_keyboard\n(second terminal)", fillcolor="#fde8cc"];
+
+  subgraph cluster_map {
+    label="Mapping (Ahmet Alp)"; style="rounded"; color="#2f855a"; fontsize=12;
+    slam  [label="slam_toolbox\nonline async, slam_params.yaml", fillcolor="#d3f0dd"];
+    rviz  [label="rviz2 (mapping.rviz)\nlive map + scan", fillcolor="#d3f0dd"];
+    saver [label="map_saver_cli (nav2_map_server)\nrun once when the map is complete", fillcolor="#d3f0dd", style="rounded,filled,dashed"];
+  }
+  mapfile [label="maps/firescout_map.pgm + .yaml\n(0.05 m/cell)", shape=folder, fillcolor="#f2f2f2"];
+
+  subgraph cluster_sim {
+    label="sim.launch.py (Bartu)"; style="rounded"; color="#2b6cb0"; fontsize=12;
+    bridge [label="ros_gz_bridge\nbridge_final.yaml", fillcolor="#cfe0f5"];
+    rsp    [label="robot_state_publisher\nfirescout.urdf.xacro", fillcolor="#cfe0f5"];
+  }
+
+  gz [label="Gazebo Jetty: firescout_nav_world\nDiffDrive (30 Hz odom), gpu_lidar (8 Hz, 360 rays, 0.10-8 m),\nJointStatePublisher, clock", fillcolor="#e8eef7", style="rounded,filled,dashed"];
+
+  teleop -> bridge [label=" /cmd_vel [Twist]", color="#c05621", fontcolor="#c05621", penwidth=1.6];
+  bridge -> gz     [label=" Twist -> DiffDrive", color="#c05621", fontcolor="#c05621", penwidth=1.6];
+  gz -> bridge     [label=" scan, odom, joints, clock"];
+  bridge -> slam   [label=" /scan [LaserScan]"];
+  bridge -> rviz   [label=" /scan"];
+  bridge -> rsp    [label=" /joint_states [JointState]"];
+  slam -> rviz     [label=" /map [OccupancyGrid]"];
+  slam -> saver    [label=" /map"];
+  saver -> mapfile;
+
+  node [shape=plaintext, style="", fontsize=10];
+  tf [label=<<table border="1" cellborder="0" cellspacing="2" bgcolor="#e9f7ef" color="#2f855a">
+      <tr><td><b>TF tree</b></td></tr>
+      <tr><td align="left">map → odom : slam_toolbox</td></tr>
+      <tr><td align="left">odom → base_link : DiffDrive via ros_gz_bridge</td></tr>
+      <tr><td align="left">base_link → lidar_link, wheels, ... : robot_state_publisher</td></tr>
+      <tr><td align="left">/odom topic: no subscriber (SLAM reads odom → base_link from TF)</td></tr>
+      <tr><td align="left">all nodes: use_sim_time = true</td></tr>
+      </table>>];
+  slam -> tf   [style=dotted, color="#2f855a", arrowhead=none];
+  bridge -> tf [style=dotted, color="#2f855a", arrowhead=none];
+  rsp -> tf    [style=dotted, color="#2f855a", arrowhead=none];
+}

@@ -1,0 +1,79 @@
+// FireScout final system, NAVIGATION mode (navigation.launch.py).
+// Render: dot -Tpng -Gdpi=130 system_navigation.dot -o system_navigation.png
+// Drawn on 2026-12-26 from feature/final-navigation (navigation.launch.py, nav2_params.yaml)
+// and the installed nav2_bringup launch files. TO VERIFY with `ros2 node info` once merged.
+// Edge labels are topics (message type in brackets). TF: dotted green edges.
+digraph navigation {
+  rankdir=TB; newrank=true;
+  graph [fontname="Helvetica", nodesep=0.5, ranksep=0.55, label="FireScout - Navigation mode (navigation.launch.py)", labelloc=t, fontsize=16];
+  node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled"];
+  edge  [fontname="Helvetica", fontsize=9, color="#555555"];
+
+  rviz [label="rviz2 (navigation.rviz)\n2D Pose Estimate / Nav2 Goal\nshows particles, plans, costmaps", fillcolor="#fde3cf"];
+
+  subgraph cluster_loc {
+    label="Localization (Tuana)"; style="rounded"; color="#c05621"; fontsize=12;
+    map_server [label="map_server\nmaps/firescout_map.yaml", fillcolor="#fde3cf"];
+    amcl       [label="amcl\nparticle filter", fillcolor="#fde3cf"];
+  }
+
+  subgraph cluster_nav {
+    label="Navigation (Tuana) - Nav2, nav2_params.yaml"; style="rounded"; color="#c05621"; fontsize=12;
+    bt      [label="bt_navigator\nNavigateToPose", fillcolor="#fde3cf"];
+    planner [label="planner_server\nNavFn + global_costmap\n(static, obstacle, inflation)", fillcolor="#fde3cf"];
+    ctrl    [label="controller_server\nDWB + local_costmap 3x3 m\n(obstacle, inflation)", fillcolor="#fde3cf"];
+    behav   [label="behavior_server\nspin / backup / wait", fillcolor="#fde3cf"];
+    vsm     [label="velocity_smoother", fillcolor="#fde3cf"];
+    cm      [label="collision_monitor", fillcolor="#fde3cf"];
+  }
+
+  subgraph cluster_sim {
+    label="sim.launch.py (Bartu)"; style="rounded"; color="#2b6cb0"; fontsize=12;
+    bridge [label="ros_gz_bridge\nbridge_final.yaml", fillcolor="#cfe0f5"];
+    rsp    [label="robot_state_publisher\nfirescout.urdf.xacro", fillcolor="#cfe0f5"];
+  }
+
+  gz [label="Gazebo Jetty: firescout_nav_world\nDiffDrive, gpu_lidar, JointStatePublisher, clock\n(+ new_obstacle spawned at runtime)", fillcolor="#e8eef7", style="rounded,filled,dashed"];
+
+  // sensing
+  gz -> bridge [label=" scan, odom, joints, clock"];
+  bridge -> amcl   [label=" /scan [LaserScan]"];
+  bridge -> ctrl   [label=" /scan, /odom"];
+  bridge -> planner [label=" /scan"];
+  bridge -> cm     [label=" /scan"];
+  bridge -> rsp    [label=" /joint_states"];
+
+  // localization
+  map_server -> amcl    [label=" /map [OccupancyGrid]"];
+  map_server -> planner [label=" /map"];
+  rviz -> amcl [label=" /initialpose\n (wrong-pose test)"];
+  amcl -> rviz [label=" /particle_cloud", constraint=false];
+
+  // navigation
+  rviz -> bt [label=" navigate_to_pose\n (action, 3 goals)"];
+  bt -> planner [label=" ComputePathToPose"];
+  bt -> ctrl    [label=" FollowPath"];
+  bt -> behav   [label=" recovery"];
+  planner -> ctrl [label=" /plan [Path]"];
+  ctrl  -> vsm  [label=" cmd_vel_nav"];
+  behav -> vsm  [label=" cmd_vel_nav"];
+  vsm -> cm     [label=" cmd_vel_smoothed"];
+  cm -> bridge  [label=" /cmd_vel [Twist]", color="#c05621", fontcolor="#c05621", penwidth=1.6];
+  bridge -> gz  [label=" Twist -> DiffDrive", color="#c05621", fontcolor="#c05621", penwidth=1.6];
+
+  // TF (green, dotted): who publishes which transform
+  node [shape=plaintext, style="", fontsize=10];
+  tf [label=<<table border="1" cellborder="0" cellspacing="2" bgcolor="#e9f7ef" color="#2f855a">
+      <tr><td><b>TF tree</b></td></tr>
+      <tr><td align="left">map → odom : amcl</td></tr>
+      <tr><td align="left">odom → base_link : DiffDrive via ros_gz_bridge</td></tr>
+      <tr><td align="left">base_link → lidar_link, wheels, ... : robot_state_publisher</td></tr>
+      <tr><td align="left">all nodes: use_sim_time = true</td></tr>
+      </table>>];
+  amcl -> tf [style=dotted, color="#2f855a", arrowhead=none];
+  bridge -> tf [style=dotted, color="#2f855a", arrowhead=none];
+  rsp -> tf [style=dotted, color="#2f855a", arrowhead=none];
+
+  { rank=same; map_server; bt; }
+  { rank=same; amcl; planner; behav; }
+}
