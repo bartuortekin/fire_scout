@@ -1,0 +1,1392 @@
+
+=== LOC-01A - Dogru baslangic ===
+=== GAZEBO GROUND TRUTH ===
+
+Requesting state for world [firescout_nav_world]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="front_camera"]/gz_frame_id:<data-string>:L185]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L192]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="scan"]/gz_frame_id:<data-string>:L215]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [110]
+  - Name: firescout_fs01
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-4.800000 0.000000 -0.000000]
+    [-0.000000 0.000000 0.000000]
+=== AMCL TAHMINI: map -> base_link ===
+[INFO] [1798322429.474558027] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798322431.083888783] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 235.559000 but the earliest data is at time 236.250000, when looking up transform from frame [base_link] to frame [map]
+At time 236.307000000
+- Translation: [-4.800, -0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000 -0.000  0.000 -4.800
+  0.000  1.000  0.000 -0.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 236.681000000
+- Translation: [-4.800, -0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000 -0.000  0.000 -4.800
+  0.000  1.000  0.000 -0.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 236.953000000
+- Translation: [-4.800, -0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000 -0.000  0.000 -4.800
+  0.000  1.000  0.000 -0.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 237.327000000
+- Translation: [-4.800, -0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000 -0.000  0.000 -4.800
+  0.000  1.000  0.000 -0.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[ros2run]: Received signal:  Terminated
+[INFO] [1798322436.550100910] [rclcpp]: signal_handler(signum=15)
+Waiting for an action server to become available...
+Sending goal:
+     target_yaw: 6.28
+time_allowance:
+  sec: 120
+  nanosec: 0
+disable_collision_checks: false
+
+Goal accepted with ID: 3a56562bd1194cf0962bd18071e7b858
+
+Result:
+    total_elapsed_time:
+  sec: 10
+  nanosec: 901000000
+error_code: 0
+error_msg: ''
+
+Goal finished with status: SUCCEEDED
+
+=== LOC-01B - Dogru poz, bir tur sonrasi ===
+=== GAZEBO GROUND TRUTH ===
+
+Requesting state for world [firescout_nav_world]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="front_camera"]/gz_frame_id:<data-string>:L185]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L192]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="scan"]/gz_frame_id:<data-string>:L215]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [110]
+  - Name: firescout_fs01
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-4.800950 -0.001650 -0.000000]
+    [0.000000 0.000000 0.064528]
+=== AMCL TAHMINI: map -> base_link ===
+[INFO] [1798322544.218430642] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798322545.834751304] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 273.537000 but the earliest data is at time 274.250000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798322547.832931865] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 274.115000 but the earliest data is at time 274.250000, when looking up transform from frame [base_link] to frame [map]
+At time 274.455000000
+- Translation: [-4.767, -0.001, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.041, -0.999]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.082]
+- Rotation: in RPY (degree) [-0.000, -0.000, 4.678]
+- Matrix:
+  0.997 -0.082 -0.000 -4.767
+  0.082  0.997  0.000 -0.001
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 274.727000000
+- Translation: [-4.767, -0.001, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.041, -0.999]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.082]
+- Rotation: in RPY (degree) [-0.000, -0.000, 4.678]
+- Matrix:
+  0.997 -0.082 -0.000 -4.767
+  0.082  0.997  0.000 -0.001
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 274.897000000
+- Translation: [-4.767, -0.001, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.041, -0.999]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.082]
+- Rotation: in RPY (degree) [-0.000, -0.000, 4.678]
+- Matrix:
+  0.997 -0.082 -0.000 -4.767
+  0.082  0.997  0.000 -0.001
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[INFO] [1798322551.597468025] [rclcpp]: signal_handler(signum=15)
+[ros2run]: Received signal:  Terminated
+[INFO] [1798322551.632282444] [rclcpp]: signal_handler(signum=15)
+Published pose: x=-3.9, y=-0.4, yaw=35.0 deg
+
+=== LOC-02A - Kucuk yanlis poz, donus oncesi ===
+=== GAZEBO GROUND TRUTH ===
+
+Requesting state for world [firescout_nav_world]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="front_camera"]/gz_frame_id:<data-string>:L185]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L192]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="scan"]/gz_frame_id:<data-string>:L215]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [110]
+  - Name: firescout_fs01
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-4.800950 -0.001650 -0.000000]
+    [0.000000 0.000000 0.064528]
+=== AMCL TAHMINI: map -> base_link ===
+[INFO] [1798322881.220090866] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798322883.103781568] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798322884.103811276] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 362.481000 but the earliest data is at time 363.250000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798322885.107047833] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 362.753000 but the earliest data is at time 363.250000, when looking up transform from frame [base_link] to frame [map]
+At time 363.297000000
+- Translation: [-3.969, -0.376, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.305, -0.952]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.621]
+- Rotation: in RPY (degree) [-0.000, -0.000, 35.565]
+- Matrix:
+  0.813 -0.582 -0.000 -3.969
+  0.582  0.813  0.000 -0.376
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 363.501000000
+- Translation: [-3.969, -0.376, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.305, -0.952]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.621]
+- Rotation: in RPY (degree) [-0.000, -0.000, 35.565]
+- Matrix:
+  0.813 -0.582 -0.000 -3.969
+  0.582  0.813  0.000 -0.376
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[ros2run]: Received signal:  Terminated
+[INFO] [1798322888.667590789] [rclcpp]: signal_handler(signum=15)
+Waiting for an action server to become available...
+Sending goal:
+     target_yaw: 6.28
+time_allowance:
+  sec: 120
+  nanosec: 0
+disable_collision_checks: false
+
+Goal accepted with ID: 28ffa516d1684217b15566e995f801af
+
+Result:
+    total_elapsed_time:
+  sec: 10
+  nanosec: 901000000
+error_code: 0
+error_msg: ''
+
+Goal finished with status: SUCCEEDED
+
+=== LOC-02B - Kucuk yanlis poz, donus sonrasi ===
+=== GAZEBO GROUND TRUTH ===
+
+Requesting state for world [firescout_nav_world]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="front_camera"]/gz_frame_id:<data-string>:L185]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L192]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="scan"]/gz_frame_id:<data-string>:L215]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [110]
+  - Name: firescout_fs01
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-4.801940 -0.002913 -0.000000]
+    [0.000000 0.000000 0.121592]
+=== AMCL TAHMINI: map -> base_link ===
+[INFO] [1798322975.027088145] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798322976.176137855] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 390.939000 but the earliest data is at time 391.750000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798322978.176716208] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 391.449000 but the earliest data is at time 391.750000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798322979.177008892] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 391.721000 but the earliest data is at time 391.750000, when looking up transform from frame [base_link] to frame [map]
+At time 391.959000000
+- Translation: [-4.792, -0.011, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.068, 0.998]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.137]
+- Rotation: in RPY (degree) [0.000, -0.000, 7.828]
+- Matrix:
+  0.991 -0.136  0.000 -4.792
+  0.136  0.991  0.000 -0.011
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 392.197000000
+- Translation: [-4.792, -0.011, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.068, 0.998]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.137]
+- Rotation: in RPY (degree) [0.000, -0.000, 7.828]
+- Matrix:
+  0.991 -0.136  0.000 -4.792
+  0.136  0.991  0.000 -0.011
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[ros2run]: Received signal:  Terminated
+[INFO] [1798322981.691133607] [rclcpp]: signal_handler(signum=15)
+Published pose: x=4.0, y=2.6, yaw=0.0 deg
+
+=== LOC-03A - Buyuk yanlis poz, donus oncesi ===
+=== GAZEBO GROUND TRUTH ===
+
+Requesting state for world [firescout_nav_world]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="front_camera"]/gz_frame_id:<data-string>:L185]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L192]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="scan"]/gz_frame_id:<data-string>:L215]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [110]
+  - Name: firescout_fs01
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-4.801940 -0.002913 -0.000000]
+    [0.000000 0.000000 0.121592]
+=== AMCL TAHMINI: map -> base_link ===
+[INFO] [1798323315.994974942] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798323317.523986756] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798323318.524916937] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 499.807000 but the earliest data is at time 500.500000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798323320.521767938] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 500.147000 but the earliest data is at time 500.500000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798323321.529124824] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 500.317000 but the earliest data is at time 500.500000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798323321.845467009] [rclcpp]: signal_handler(signum=15)
+[ros2run]: Received signal:  Terminated
+[INFO] [1798323321.880983135] [rclcpp]: signal_handler(signum=15)
+Waiting for an action server to become available...
+Sending goal:
+     target_yaw: 6.28
+time_allowance:
+  sec: 120
+  nanosec: 0
+disable_collision_checks: false
+
+Goal accepted with ID: 1c3dff9302be4a43abf5f3e092ee6d02
+
+Result:
+    total_elapsed_time:
+  sec: 10
+  nanosec: 901000000
+error_code: 0
+error_msg: ''
+
+Goal finished with status: SUCCEEDED
+
+=== LOC-03B - Buyuk yanlis poz, donus sonrasi ===
+=== GAZEBO GROUND TRUTH ===
+
+Requesting state for world [firescout_nav_world]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="front_camera"]/gz_frame_id:<data-string>:L185]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L192]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="scan"]/gz_frame_id:<data-string>:L215]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [110]
+  - Name: firescout_fs01
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-4.803060 -0.003499 -0.000000]
+    [0.000000 0.000000 0.161187]
+=== AMCL TAHMINI: map -> base_link ===
+[INFO] [1798323445.651132345] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798323447.254099026] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798323448.255672275] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 528.095000 but the earliest data is at time 528.625000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798323450.254976325] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 528.503000 but the earliest data is at time 528.625000, when looking up transform from frame [base_link] to frame [map]
+At time 528.741000000
+- Translation: [4.498, 1.904, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.117, -0.993]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.235]
+- Rotation: in RPY (degree) [-0.000, -0.000, 13.486]
+- Matrix:
+  0.972 -0.233 -0.000  4.498
+  0.233  0.972  0.000  1.904
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[ros2run]: Received signal:  Terminated
+[INFO] [1798323451.826217969] [rclcpp]: signal_handler(signum=15)
+[INFO] [1798323451.889319460] [rclcpp]: signal_handler(signum=15)
+waiting for service to become available...
+requester: making request: std_srvs.srv.Empty_Request()
+
+response:
+std_srvs.srv.Empty_Response()
+
+
+=== LOC-04A - Global localization, dagitim sonrasi ===
+=== GAZEBO GROUND TRUTH ===
+
+Requesting state for world [firescout_nav_world]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="front_camera"]/gz_frame_id:<data-string>:L185]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L192]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="scan"]/gz_frame_id:<data-string>:L215]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [110]
+  - Name: firescout_fs01
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-4.803060 -0.003499 -0.000000]
+    [0.000000 0.000000 0.161187]
+=== AMCL TAHMINI: map -> base_link ===
+[INFO] [1798323980.296090239] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798323981.986039028] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 704.113000 but the earliest data is at time 704.875000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798323983.982127958] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 704.691000 but the earliest data is at time 704.875000, when looking up transform from frame [base_link] to frame [map]
+At time 704.997000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 705.269000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 705.541000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 705.881000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 706.221000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 706.663000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 706.969000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 707.343000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 707.615000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 707.989000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 708.329000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 708.669000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 709.43000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 709.417000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 709.791000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 710.267000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 710.675000000
+- Translation: [3.307, -1.507, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.672, -0.741]
+- Rotation: in RPY (radian) [0.000, -0.000, -1.474]
+- Rotation: in RPY (degree) [0.000, -0.000, -84.428]
+- Matrix:
+  0.097  0.995  0.000  3.307
+ -0.995  0.097  0.000 -1.507
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[ros2run]: Received signal:  Terminated
+[INFO] [1798324001.884885674] [rclcpp]: signal_handler(signum=15)
+Waiting for an action server to become available...
+Waiting for an action server to become available...
+Sending goal:
+     target_yaw: 6.28
+time_allowance:
+  sec: 120
+  nanosec: 0
+disable_collision_checks: false
+Sending goal:
+     target_yaw: 6.28
+time_allowance:
+  sec: 120
+  nanosec: 0
+disable_collision_checks: false
+
+
+Goal accepted with ID: 71ae5d4edf75481590d4a431af236d98
+
+Goal accepted with ID: 71ae5d4edf75481590d4a431af236d98
+
+Result:
+    total_elapsed_time:
+  sec: 10
+  nanosec: 900000000
+error_code: 0
+error_msg: ''
+Result:
+    total_elapsed_time:
+  sec: 10
+  nanosec: 900000000
+error_code: 0
+error_msg: ''
+
+Goal finished with status: SUCCEEDED
+
+Goal finished with status: SUCCEEDED
+
+=== LOC-04B - Global localization, bir tur sonrasi ===
+=== GAZEBO GROUND TRUTH ===
+
+Requesting state for world [firescout_nav_world]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="front_camera"]/gz_frame_id:<data-string>:L185]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L192]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="scan"]/gz_frame_id:<data-string>:L215]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [110]
+  - Name: firescout_fs01
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-4.804260 -0.004191 -0.000000]
+    [0.000000 0.000000 0.208688]
+=== AMCL TAHMINI: map -> base_link ===
+[INFO] [1798324105.083838687] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798324106.908177424] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798324107.908337440] [tf2_echo]: Waiting for transform map ->  base_link: Could not find a connection between 'map' and 'base_link' because they are not part of the same tree.Tf has two or more unconnected trees.
+[INFO] [1798324109.908132919] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 749.537000 but the earliest data is at time 749.625000, when looking up transform from frame [base_link] to frame [map]
+At time 749.979000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 750.319000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 750.693000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 751.33000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 751.339000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 751.713000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 752.121000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 752.597000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 753.73000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 753.481000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 753.991000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 754.467000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 754.943000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 755.317000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 755.725000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 756.31000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 756.575000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 756.949000000
+- Translation: [4.819, 0.002, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.994, -0.107]
+- Rotation: in RPY (radian) [0.000, -0.000, -2.928]
+- Rotation: in RPY (degree) [0.000, -0.000, -167.765]
+- Matrix:
+ -0.977  0.212  0.000  4.819
+ -0.212 -0.977  0.000  0.002
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[ros2run]: Received signal:  Terminated
+[INFO] [1798324128.005476456] [rclcpp]: signal_handler(signum=15)
+Waiting for an action server to become available...
+Waiting for an action server to become available...
+Sending goal:
+     target_yaw: 6.28
+time_allowance:
+  sec: 120
+  nanosec: 0
+disable_collision_checks: false
+
+Sending goal:
+     target_yaw: 6.28
+time_allowance:
+  sec: 120
+  nanosec: 0
+disable_collision_checks: false
+
+Goal accepted with ID: e0d8754efd7c431592959b424d68fd03
+
+Goal accepted with ID: e0d8754efd7c431592959b424d68fd03
+
+Result:
+    total_elapsed_time:
+  sec: 10
+  nanosec: 900000000
+error_code: 0
+error_msg: ''
+
+Goal finished with status: SUCCEEDED
+Result:
+    total_elapsed_time:
+  sec: 10
+  nanosec: 900000000
+error_code: 0
+error_msg: ''
+
+Goal finished with status: SUCCEEDED
+
+=== LOC-04C - Global localization, ikinci tur sonrasi ===
+=== GAZEBO GROUND TRUTH ===
+
+Requesting state for world [firescout_nav_world]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="front_camera"]/gz_frame_id:<data-string>:L185]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L192]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="scan"]/gz_frame_id:<data-string>:L215]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [110]
+  - Name: firescout_fs01
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-4.805160 -0.005414 -0.000000]
+    [0.000000 0.000000 0.278037]
+=== AMCL TAHMINI: map -> base_link ===
+[INFO] [1798324610.927206861] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798324612.843962637] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 971.115000 but the earliest data is at time 971.250000, when looking up transform from frame [base_link] to frame [map]
+At time 971.795000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 972.475000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 973.121000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 973.869000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 974.583000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 975.331000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 976.113000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 976.827000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 977.609000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 978.289000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 978.901000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 979.445000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 979.751000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 980.193000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 980.533000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 980.907000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 981.213000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 981.519000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 981.859000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 982.165000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[INFO] [1798324633.363499691] [rclcpp]: signal_handler(signum=15)
+[ros2run]: Received signal:  Terminated
+[INFO] [1798324633.462092486] [rclcpp]: signal_handler(signum=15)
+
+=== LOC-06A - Navigasyon oncesi lokalizasyon kontrolu ===
+=== GAZEBO GROUND TRUTH ===
+
+Requesting state for world [firescout_nav_world]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="front_camera"]/gz_frame_id:<data-string>:L185]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L192]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="scan"]/gz_frame_id:<data-string>:L215]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [110]
+  - Name: firescout_fs01
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [-4.805160 -0.005414 -0.000000]
+    [0.000000 0.000000 0.278037]
+=== AMCL TAHMINI: map -> base_link ===
+[INFO] [1798325040.353347718] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798325042.207511443] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 1125.951000 but the earliest data is at time 1126.625000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798325044.207900283] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 1126.597000 but the earliest data is at time 1126.625000, when looking up transform from frame [base_link] to frame [map]
+At time 1126.869000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1127.209000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1127.549000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1127.889000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1128.263000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1128.637000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1128.943000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1129.283000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1129.589000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1129.997000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1130.337000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1130.677000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1131.51000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1131.289000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1131.629000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1132.3000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1132.343000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1132.717000000
+- Translation: [-4.771, 0.008, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.142, -0.990]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.284]
+- Rotation: in RPY (degree) [-0.000, -0.000, 16.277]
+- Matrix:
+  0.960 -0.280 -0.000 -4.771
+  0.280  0.960  0.000  0.008
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[ros2run]: Received signal:  Terminated
+[INFO] [1798325062.517123709] [rclcpp]: signal_handler(signum=15)
+
+=== LOC-06B - B hedefi sonrasi son konum ===
+=== GAZEBO GROUND TRUTH ===
+
+Requesting state for world [firescout_nav_world]...
+
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="front_camera"]/gz_frame_id:<data-string>:L185]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:<data-string>:L192]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="firescout_fs01"]/link[@name="base_link"]/sensor[@name="scan"]/gz_frame_id:<data-string>:L215]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+Model: [110]
+  - Name: firescout_fs01
+  - Pose [ XYZ (m) ] [ RPY (rad) ]:
+    [3.931440 2.544260 -0.000000]
+    [-0.000000 0.000000 0.215114]
+=== AMCL TAHMINI: map -> base_link ===
+[INFO] [1798325670.939395271] [tf2_echo]: Waiting for transform map ->  base_link: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1798325672.341240877] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 1333.113000 but the earliest data is at time 1333.875000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [1798325673.343022224] [tf2_echo]: Waiting for transform map ->  base_link: Lookup would require extrapolation into the past.  Requested time 1333.419000 but the earliest data is at time 1333.875000, when looking up transform from frame [base_link] to frame [map]
+At time 1334.201000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1334.541000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1334.813000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1335.153000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1335.391000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1335.697000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1336.37000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1336.309000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1336.649000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1336.921000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1337.227000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1337.635000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1338.9000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1338.281000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1338.621000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1338.995000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1339.301000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 1339.573000000
+- Translation: [3.926, 2.499, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, -0.097, -0.995]
+- Rotation: in RPY (radian) [-0.000, -0.000, 0.195]
+- Rotation: in RPY (degree) [-0.000, -0.000, 11.179]
+- Matrix:
+  0.981 -0.194 -0.000  3.926
+  0.194  0.981  0.000  2.499
+  0.000 -0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[ros2run]: Received signal:  Terminated
+[INFO] [1798325692.790049994] [rclcpp]: signal_handler(signum=15)
