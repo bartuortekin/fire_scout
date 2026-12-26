@@ -98,6 +98,7 @@ def generate_launch_description():
         DeclareLaunchArgument(
             "sim_mode",
             default_value="vm",
+            choices=["vm", "native"],
             description="Gazebo rendering mode: vm or native",
         ),
 
