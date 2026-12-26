@@ -120,7 +120,7 @@ controller_server:
       stateful: true
     PathHandler:
       plugin: nav2_controller::FeasiblePathHandler
-      prune_distance: 2.0
+      prune_distance: 1.0
       enforce_path_inversion: false
       enforce_path_rotation: false
       inversion_xy_tolerance: 0.2
@@ -283,7 +283,7 @@ global_costmap:
         map_subscribe_transient_local: true
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
-        inflation_radius: 0.35
+        inflation_radius: 0.55
         cost_scaling_factor: 3.0
       always_send_full_costmap: true
       introspection_mode: disabled
