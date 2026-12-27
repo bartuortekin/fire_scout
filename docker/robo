@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# ROS 2 Lyrical + Gazebo Jetty gelistirme konteynerine girer.
+#
+#   ./robo          -> konteyneri (gerekiyorsa) baslatir ve icinde bir kabuk acar
+#   ./robo <komut>  -> konteyner icinde tek komut calistirir
+#   ./robo stop     -> konteyneri durdurur
+#
+# Calisma alani: host'ta $FIRESCOUT_WS (varsayilan ~/firescout_ws) -> konteynerde /ws.
+# Bu repo konteynerde /ws/src/fire_scout olarak baglanir; dosyalari host'ta duzenleyebilirsin.
+set -euo pipefail
+
+IMAGE=mobrob:lyrical
+NAME=mobrob
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+WS="${FIRESCOUT_WS:-$HOME/firescout_ws}"
+mkdir -p "$WS/src/fire_scout"
+
+if [[ "${1:-}" == "stop" ]]; then
+  docker stop "$NAME" >/dev/null 2>&1 && echo "konteyner durduruldu." || echo "konteyner zaten kapali."
+  exit 0
+fi
+
+# GUI (Gazebo/RViz) pencerelerinin host ekraninda acilmasi icin X11 yetkisi.
+# xhost ile tum yerel erisimi acmak yerine sadece bu oturumun cookie'sini paylasiyoruz.
+XAUTH=/tmp/.mobrob.xauth
+if [[ -n "${DISPLAY:-}" ]]; then
+  touch "$XAUTH"
+  xauth nlist "$DISPLAY" 2>/dev/null | sed -e 's/^..../ffff/' | xauth -f "$XAUTH" nmerge - 2>/dev/null || true
+  chmod 644 "$XAUTH"
+fi
+
+if ! docker ps --format '{{.Names}}' | grep -qx "$NAME"; then
+  docker rm -f "$NAME" >/dev/null 2>&1 || true
+  echo "konteyner baslatiliyor..."
+  docker run -d --init --name "$NAME" \
+    --network host \
+    --ipc host \
+    --shm-size=2g \
+    -e DISPLAY="${DISPLAY:-:0}" \
+    -e XAUTHORITY="$XAUTH" \
+    -e QT_X11_NO_MITSHM=1 \
+    -e GZ_IP=127.0.0.1 \
+    -e LIBGL_ALWAYS_SOFTWARE=0 \
+    -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
+    -v "$XAUTH:$XAUTH:rw" \
+    -v "$WS:/ws:rw" \
+    -v "$REPO:/ws/src/fire_scout:rw" \
+    --device /dev/dri \
+    "$IMAGE" sleep infinity >/dev/null
+fi
+
+# TTY varsa interaktif bagla, yoksa (script/boru icinden) baglamadan calistir
+TTYFLAG=(-i)
+[[ -t 0 && -t 1 ]] && TTYFLAG=(-i -t)
+
+if [[ $# -eq 0 ]]; then
+  exec docker exec "${TTYFLAG[@]}" "$NAME" bash
+else
+  exec docker exec "${TTYFLAG[@]}" "$NAME" bash -lc "$*"
+fi

@@ -11,7 +11,30 @@ Robot modeli midterm paketinden (`firescout_fs01`) kullanılır.
 
 ## Kurulum
 
+### Seçenek A: Docker (Ubuntu 26.04 olmayan bilgisayar, ör. Ubuntu 24.04)
+
+ROS 2 Lyrical yalnızca Ubuntu 26.04'te paket olarak var. Başka bir Ubuntu sürümünde ortam
+Docker içinde kurulur; Gazebo ve RViz pencereleri host ekranında açılır.
+
 ```bash
+cd ~/fire_scout                                   # repo kökü
+docker build --build-arg UID=$(id -u) --build-arg GID=$(id -g) -t mobrob:lyrical docker/
+docker/robo 'cd /ws && colcon build --symlink-install --packages-select firescout_fs01 firescout_navigation'
+docker/robo                                       # konteynerde kabuk açar (ROS ortamı otomatik yüklü)
+```
+
+- `docker/robo '<komut>'` tek komut çalıştırır, `docker/robo stop` konteyneri kapatır.
+- Çalışma alanı host'ta `~/firescout_ws` (değiştirmek için `FIRESCOUT_WS=/yol`); repo konteynerde
+  `/ws/src/fire_scout` olarak bağlanır, dosyalar host'ta düzenlenebilir.
+- İmaj Nav2, SLAM Toolbox ve rqt_tf_tree'yi içerir. Kurulumdan önce `apt-get upgrade` yapılır:
+  yeni Nav2/SLAM paketleri, temel imajdaki eski ROS çekirdek kütüphaneleriyle açılmıyor
+  (`undefined symbol: has_buffer_fields_...`). VM'de veya native kurulumda da aynı sıra geçerli.
+- Aşağıdaki çalıştırma komutları konteyner içindeki kabukta aynen kullanılır.
+
+### Seçenek B: Native (Ubuntu 26.04) veya VM
+
+```bash
+sudo apt update && sudo apt upgrade     # önce güncelle (yukarıdaki nota bak)
 sudo apt install ros-lyrical-xacro ros-lyrical-ros-gz ros-lyrical-robot-state-publisher \
   ros-lyrical-rviz2 ros-lyrical-teleop-twist-keyboard \
   ros-lyrical-slam-toolbox ros-lyrical-navigation2 ros-lyrical-nav2-bringup \
