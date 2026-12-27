@@ -6,8 +6,8 @@ Robot modeli midterm paketinden (`firescout_fs01`) kullanılır.
 | Dosya | Sorumlu | Durum |
 |---|---|---|
 | `launch/sim.launch.py`, `config/bridge_final.yaml`, `worlds/` | Bartu | hazır |
-| `launch/mapping.launch.py`, `config/slam_params.yaml`, `rviz/mapping.rviz`, `maps/firescout_map.*` | Ahmet Alp | bekleniyor |
-| `launch/navigation.launch.py`, `config/nav2_params.yaml`, `rviz/navigation.rviz` | Tuana | bekleniyor |
+| `launch/mapping.launch.py`, `config/slam_params.yaml`, `rviz/mapping.rviz`, `maps/firescout_map.*` | Ahmet Alp | hazır |
+| `launch/navigation.launch.py`, `config/nav2_params.yaml`, `rviz/navigation.rviz`, `scripts/navigate_goals.py` | Tuana | hazır |
 
 ## Kurulum
 
@@ -26,6 +26,51 @@ source install/setup.bash
 ```
 
 Symlink (veya `--symlink-install`) sayesinde repodaki değişiklikler yeniden kopyalamadan workspace'e yansır; yeni dosya eklenince yine `colcon build` gerekir.
+
+## Çalıştırma (demo sırası)
+
+Her yeni terminalde önce:
+
+```bash
+source /opt/ros/lyrical/setup.bash
+source ~/firescout_ws/install/setup.bash
+```
+
+`sim_mode:=vm` VMware için (varsayılan), `sim_mode:=native` normal Ubuntu için. Aynı anda yalnızca **bir** simülasyon açık olmalı; iki kopya TF ve saati bozar.
+
+### 1. Haritalama: `mapping.launch.py` (dünya + robot + SLAM Toolbox + RViz)
+
+```bash
+ros2 launch firescout_navigation mapping.launch.py sim_mode:=native
+ros2 run teleop_twist_keyboard teleop_twist_keyboard        # ayrı terminal; i ileri, j/l dön, k dur
+```
+
+Harita RViz'de robot gezdikçe büyür. Bütün odalar dolaşıldıktan sonra kaydetmek için (repo kökünden):
+
+```bash
+ros2 run nav2_map_server map_saver_cli -f firescout_navigation/maps/firescout_map --ros-args -p use_sim_time:=true
+```
+
+Ayrıntı: [`docs/FINAL_MAPPING.md`](../docs/FINAL_MAPPING.md).
+
+### 2–3. Konum bulma ve navigasyon: `navigation.launch.py` (dünya + robot + kayıtlı harita + AMCL + Nav2 + RViz)
+
+SLAM çalışmaz; harita `maps/firescout_map.yaml` dosyasından yüklenir. AMCL başlangıç konumunu (−4.8, 0, 0) kendisi alır.
+
+```bash
+ros2 launch firescout_navigation navigation.launch.py sim_mode:=native
+```
+
+- **Yanlış başlangıç testi:** RViz'de **2D Pose Estimate** ile robotu bilerek yanlış bir yere koy; ParticleCloud'u izle. Robotu teleop ile döndürüp hareket ettirince parçacıklar gerçek konuma toplanır. Kayıtlar: [`evidence/final/localization/`](../evidence/final/localization/).
+- **Yeni engel:** harita kaydedildikten sonra, navigasyon açıkken eklenir (komut aşağıda, [Yeni engel](#yeni-engel-worldsnew_obstaclesdf)).
+- **Üç hedef sırayla** (B → D → C), ayrı terminalde:
+
+```bash
+python3 $(ros2 pkg prefix firescout_navigation)/share/firescout_navigation/scripts/navigate_goals.py
+python3 $(ros2 pkg prefix firescout_navigation)/share/firescout_navigation/scripts/navigate_goals.py --goals D C   # yalnız seçilenler
+```
+
+Hedefler RViz'den **Nav2 Goal** aracıyla da verilebilir. Kayıtlar: [`evidence/final/navigation/`](../evidence/final/navigation/).
 
 ## Ortak simülasyon: `sim.launch.py`
 
@@ -136,7 +181,7 @@ gz service -s /world/firescout_nav_world/remove --reqtype gz.msgs.Entity --repty
 
 **Önerilen konum (0.5, −0.35):** koridorun ortası. Engelin kuzeyinde ≈ 1.07 m boşluk kalır (robot buradan dolaşır); güneyindeki 0.38 m'lik boşluktan robot geçemez. Batıdan doğuya giden her rota, örneğin başlangıç → Oda B veya Oda D, bu noktadan geçer.
 
-Hedef önerisi (Tuana karar verir): G1 Oda B `(4.0, 2.6)`, G2 Oda D `(3.2, -2.5)`, G3 Oda C `(-1.8, -2.8)`. Başlangıç → G1 ve G2 → G3 rotaları koridorda engelin yanından geçer.
+Kullanılan hedefler (`scripts/navigate_goals.py`): G1 Oda B `(4.0, 2.6)`, G2 Oda D `(3.2, -2.5)`, G3 Oda C `(-1.8, -2.8)`. Başlangıç → G1 ve G2 → G3 rotaları koridorda engelin yanından geçer.
 
 ## Yapılandırma değişiklikleri (rapordaki "Configuration" bölümü için)
 
@@ -164,3 +209,14 @@ Hedef önerisi (Tuana karar verir): G1 Oda B `(4.0, 2.6)`, G2 Oda D `(3.2, -2.5)
 | `sim_mode:=vm` | **test edilmedi** (VM'de denenmeli) |
 | `teleop_twist_keyboard` ile klavyeden sürüş | **test edilmedi** (aynı `/cmd_vel` Twist komutları `ros2 topic pub` ile denendi) |
 | Yeni engelin LiDAR/costmap'te görünmesi | **test edilmedi** (navigasyon aşamasında) |
+
+### Entegrasyon (27 Aralık 2026, native, main'e birleşmiş üç parça)
+
+| Kontrol | Sonuç |
+|---|---|
+| `mapping.launch.py`: SLAM `map → odom` yayınlıyor, `use_sim_time` 4 düğümde `True` | geçti (26 Aralık) |
+| `navigation.launch.py`: Nav2 düğümleri `active`, AMCL başlangıçta (−4.8, 0) | geçti |
+| Yeni engel (0.5, −0.35) dünyadayken `navigate_goals.py` B → D → C | üçü de `SUCCEEDED`, recovery yok |
+| `use_sim_time` (AMCL, map_server, controller, planner, bt_navigator, smoother, velocity_smoother, collision_monitor, behavior_server, iki costmap, robot_state_publisher, RViz) | hepsi `True` |
+| Navigasyon modunda TF ağacı (`map → odom` AMCL'den) | [`rqt_tf_tree_navigation_amcl_2026-12-27.png`](../evidence/final/tf_tree/rqt_tf_tree_navigation_amcl_2026-12-27.png) |
+| Rotanın engelden saptığı (RViz görüntüsü) ve yanlış başlangıç testi | bu entegrasyon turunda tekrarlanmadı; Tuana'nın kayıtları `evidence/final/` altında |
