@@ -63,8 +63,9 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/TopDownOrtho
-      Scale: 45
-      X: 0
+      Scale: 72
+      # Map frame starts at the robot spawn (world -4.8, 0): X 4.8 centres the 12 m map.
+      X: 4.8
       Y: 0
       Angle: 0
     Saved: ~
