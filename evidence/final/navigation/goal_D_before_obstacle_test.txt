@@ -1,0 +1,31 @@
+
+=== GOAL D: (3.2, -2.5) ===
+[INFO] [1798308954.873106339] [basic_navigator]: Navigating to goal: 3.2 -2.5...
+Goal D: remaining=6.77 m, recoveries=0
+Goal D: remaining=6.75 m, recoveries=0
+Goal D: remaining=6.65 m, recoveries=0
+Goal D: remaining=6.27 m, recoveries=0
+Goal D: remaining=5.91 m, recoveries=0
+Goal D: remaining=5.47 m, recoveries=0
+Goal D: remaining=4.99 m, recoveries=0
+Goal D: remaining=4.64 m, recoveries=0
+Goal D: remaining=4.17 m, recoveries=0
+Goal D: remaining=3.79 m, recoveries=0
+Goal D: remaining=3.42 m, recoveries=0
+Goal D: remaining=2.99 m, recoveries=0
+Goal D: remaining=2.62 m, recoveries=0
+Goal D: remaining=2.19 m, recoveries=0
+Goal D: remaining=1.77 m, recoveries=0
+Goal D: remaining=1.37 m, recoveries=0
+Goal D: remaining=0.94 m, recoveries=0
+Goal D: remaining=0.49 m, recoveries=0
+Goal D: remaining=0.22 m, recoveries=0
+Goal D: remaining=0.14 m, recoveries=0
+Goal D: remaining=0.14 m, recoveries=0
+Goal D: remaining=0.14 m, recoveries=0
+Goal D: SUCCEEDED
+Navigation time: 37.51 s
+Recoveries: 0
+Distance remaining: 0.141 m
+
+ALL REQUESTED GOALS SUCCEEDED

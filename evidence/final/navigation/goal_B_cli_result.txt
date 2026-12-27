@@ -1,0 +1,40 @@
+  sec: 0
+  nanosec: 0
+number_of_recoveries: 0
+distance_remaining: 0.10660399496555328
+position_tracking_error: -0.01702059619128704
+heading_tracking_error: 0.5373857021331787
+
+Feedback:
+    current_pose:
+  header:
+    stamp:
+      sec: 306
+      nanosec: 365000000
+    frame_id: map
+  pose:
+    position:
+      x: 3.9425800343029582
+      y: 2.5048480043302552
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.09564433732125673
+      w: 0.9954155718785885
+navigation_time:
+  sec: 43
+  nanosec: 242000000
+estimated_time_remaining:
+  sec: 0
+  nanosec: 0
+number_of_recoveries: 0
+distance_remaining: 0.10660399496555328
+position_tracking_error: -0.01702059619128704
+heading_tracking_error: 0.5373857021331787
+
+Result:
+    error_code: 0
+error_msg: ''
+
+Goal finished with status: SUCCEEDED

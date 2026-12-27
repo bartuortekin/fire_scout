@@ -1,0 +1,43 @@
+
+=== GOAL B: (4.0, 2.6) ===
+[INFO] [1798308415.933907185] [basic_navigator]: Navigating to goal: 4.0 2.6...
+Goal B: remaining=9.97 m, recoveries=0
+Goal B: remaining=9.68 m, recoveries=0
+Goal B: remaining=9.33 m, recoveries=0
+Goal B: remaining=9.08 m, recoveries=0
+Goal B: remaining=8.82 m, recoveries=0
+Goal B: remaining=8.52 m, recoveries=0
+Goal B: remaining=8.24 m, recoveries=0
+Goal B: remaining=7.96 m, recoveries=0
+Goal B: remaining=7.65 m, recoveries=0
+Goal B: remaining=7.36 m, recoveries=0
+Goal B: remaining=7.06 m, recoveries=0
+Goal B: remaining=6.68 m, recoveries=0
+Goal B: remaining=6.33 m, recoveries=0
+Goal B: remaining=6.01 m, recoveries=0
+Goal B: remaining=5.79 m, recoveries=0
+Goal B: remaining=5.60 m, recoveries=0
+Goal B: remaining=5.28 m, recoveries=0
+Goal B: remaining=4.98 m, recoveries=0
+Goal B: remaining=4.65 m, recoveries=0
+Goal B: remaining=4.31 m, recoveries=0
+Goal B: remaining=3.86 m, recoveries=0
+Goal B: remaining=3.56 m, recoveries=0
+Goal B: remaining=3.28 m, recoveries=0
+Goal B: remaining=2.96 m, recoveries=0
+Goal B: remaining=2.58 m, recoveries=0
+Goal B: remaining=2.28 m, recoveries=0
+Goal B: remaining=1.93 m, recoveries=0
+Goal B: remaining=1.53 m, recoveries=0
+Goal B: remaining=1.16 m, recoveries=0
+Goal B: remaining=0.91 m, recoveries=0
+Goal B: remaining=0.58 m, recoveries=0
+Goal B: remaining=0.28 m, recoveries=0
+Goal B: remaining=0.16 m, recoveries=0
+Goal B: remaining=0.13 m, recoveries=0
+Goal B: SUCCEEDED
+Navigation time: 44.22 s
+Recoveries: 0
+Distance remaining: 0.132 m
+
+ALL REQUESTED GOALS SUCCEEDED
