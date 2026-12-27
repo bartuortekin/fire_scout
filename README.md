@@ -1,6 +1,53 @@
 # Fire Scout
 
-**Introduction to Mobile Robotics — Midterm Project**
+**BIMU4101 Introduction to Mobile Robotics — Midterm ve Final Projesi**
+
+Bu repo iki projeyi içerir. İkisi de aynı robotu, FireScout FS-01'i kullanır:
+
+| Proje | Paket | Konu |
+|---|---|---|
+| [Final (Aralık 2026)](#final-projesi-haritalama-konum-bulma-ve-navigasyon) | `firescout_navigation` | SLAM ile haritalama, AMCL ile konum bulma, Nav2 ile navigasyon |
+| [Midterm (Kasım 2026)](#midterm-projesi-sensör-tabanlı-keşif) | `firescout_fs01` | Robot modeli, 4 sensör, sensör monitor'ları ve FSM |
+
+## Final projesi: haritalama, konum bulma ve navigasyon
+
+Midterm robotu hazır ROS 2 paketleriyle otonom hale getirildi. Yeni bir 12 × 10 m dünyada
+(4 oda + koridor) robot önce **SLAM Toolbox** ile haritayı çıkarır, sonra kayıtlı haritada
+**AMCL** ile kendini bulur ve **Nav2** (NavFn + DWB) ile art arda üç hedefe gider. Harita
+kaydedildikten sonra eklenen yeni bir engelden kaçar. Hazır robot (TurtleBot) yerine kendi
+robotumuz kullanıldı; bunun için frame adları, odometri kalibrasyonu ve köprü düzeltildi.
+
+| Mod | Launch dosyası | İçerik |
+|---|---|---|
+| Haritalama | `mapping.launch.py` | dünya + robot + SLAM Toolbox + RViz |
+| Navigasyon | `navigation.launch.py` | dünya + robot + kayıtlı harita + AMCL + Nav2 + RViz |
+
+```bash
+ros2 launch firescout_navigation mapping.launch.py sim_mode:=native       # haritalama (teleop ile sür)
+ros2 launch firescout_navigation navigation.launch.py sim_mode:=native    # konum bulma + navigasyon
+python3 $(ros2 pkg prefix firescout_navigation)/share/firescout_navigation/scripts/navigate_goals.py   # B → D → C
+```
+
+Kurulum (native Ubuntu 26.04 veya Docker), yeni engelin eklenmesi ve bütün adımlar:
+[**firescout_navigation/README.md**](firescout_navigation/README.md).
+
+| Sonuç | Değer |
+|---|---|
+| Harita: SLAM pozu ile gerçek Gazebo pozu arasındaki fark | ≈ 8 mm, 0.003 rad |
+| AMCL, küçük yanlış başlangıç (0.91 m, 32°), bir tur dönüş sonrası | 1.3 cm, 0.9° |
+| AMCL, başka odada başlangıç (≈ 9.5 m) | kendiliğinden düzelmez; global relocalization ile 2 turda 3.7 cm |
+| Üç hedef B → D → C, koridorda yeni engel varken | üçü de `SUCCEEDED`, hedefe 0.12–0.14 m, recovery yok |
+
+| Üye | Final katkısı |
+|---|---|
+| Bartu Örtekin | Robot uyarlama (frame adları, kalibrasyon, köprü), `sim.launch.py`, dünya ve yeni engel, TF doğrulama, entegrasyon |
+| Ahmet Alp Tiftik | SLAM Toolbox ayarları, `mapping.launch.py`, harita ve hizalama, Docker, demo videosu |
+| Tuana Aydın | AMCL + Nav2 ayarları, `navigation.launch.py`, `navigate_goals.py`, lokalizasyon ve navigasyon testleri |
+
+Ayrıntılar: [haritalama](docs/FINAL_MAPPING.md) ·
+[sistem diyagramları](docs/final/) · [kanıtlar](evidence/final/)
+
+## Midterm projesi: sensör tabanlı keşif
 
 FireScout, tehlikeli ve yangın riski taşıyan endüstriyel ortamların keşfi için
 üç kişilik bir ekip tarafından geliştirilen ROS 2 ve Gazebo tabanlı mobil robot
@@ -9,7 +56,7 @@ sensör durumlarını değerlendiren bir FSM ile birlikte çalışır. Kırmız�
 algılama bir demo senaryosudur; gerçek yangın
 algılama veya tam otonom keşif sistemi olarak değerlendirilmez.
 
-## Mevcut özellikler
+### Mevcut özellikler
 
 | Bileşen | İşlev |
 |---|---|
@@ -26,7 +73,7 @@ FSM durumları: `WAIT_SENSORS`, `EXPLORE`, `CAUTION`, `AVOID`, `RECOVER`,
 bu, toplam fiziksel yatıklık açısı değildir. WARNING ≥15°, NORMAL'e dönüş ≤12°;
 bunlar demo eşikleridir, robotun fiziksel devrilme sınırı değildir.
 
-## Geliştirme ortamı
+### Geliştirme ortamı
 
 - Ubuntu 26.04 / VMware
 - ROS 2 Lyrical
@@ -36,10 +83,10 @@ bunlar demo eşikleridir, robotun fiziksel devrilme sınırı değildir.
 - ros_gz_bridge
 
 Normal workspace **`~/firescout_ws`**, repository **`~/fire_scout`**, ROS paketi
-**`firescout_fs01`**'dir. VMware modu test edilmiştir; Native Ubuntu / Dual Boot
-modu henüz ekip tarafından doğrulanmamıştır.
+**`firescout_fs01`**'dir. Midterm VMware modunda test edildi; final sistemi native
+Ubuntu'da (`sim_mode:=native`) test edildi.
 
-## Hızlı başlatma
+### Hızlı başlatma
 
 Paketin normal workspace'e kurulduğu mevcut düzen için Ubuntu'nun kendi terminalinde:
 
@@ -83,7 +130,7 @@ ros2 param set /firescout_fsm motion_enabled false
 
 Rampa/tümsek yaklaşma konumları ve tekrar test adımları aşağıdaki rehberlerdedir.
 
-## Doğrulanan test sonuçları
+### Doğrulanan test sonuçları
 
 8 Kasım 2026 kayıtları, normal `~/firescout_ws` kurulumu ve gerçek Gazebo verisine dayanır:
 
