@@ -29,7 +29,8 @@ docker/robo                                       # konteynerde kabuk açar (ROS
 - İmaj Nav2, SLAM Toolbox ve rqt_tf_tree'yi içerir. Kurulumdan önce `apt-get upgrade` yapılır:
   yeni Nav2/SLAM paketleri, temel imajdaki eski ROS çekirdek kütüphaneleriyle açılmıyor
   (`undefined symbol: has_buffer_fields_...`). VM'de veya native kurulumda da aynı sıra geçerli.
-- Aşağıdaki çalıştırma komutları konteyner içindeki kabukta aynen kullanılır.
+- Aşağıdaki çalıştırma komutları konteyner içindeki kabukta aynen kullanılır; `source` adımı
+  gerekmez, konteyner ROS'u ve `/ws/install` ortamını kendisi yükler.
 
 ### Seçenek B: Native (Ubuntu 26.04) veya VM
 
@@ -68,11 +69,20 @@ ros2 launch firescout_navigation mapping.launch.py sim_mode:=native
 ros2 run teleop_twist_keyboard teleop_twist_keyboard        # ayrı terminal; i ileri, j/l dön, k dur
 ```
 
+Teleop'un varsayılan hızı (0.5 m/s, 1.0 rad/s) bu robot ve küçük odalar için fazla. Başlarken `x` tuşuna
+8–9 kez (ileri hız ≈ 0.2 m/s), `c` tuşuna 6–7 kez (dönüş ≈ 0.5 rad/s) bas. Tuşlar teleop terminali seçiliyken çalışır.
+
 Harita RViz'de robot gezdikçe büyür. Bütün odalar dolaşıldıktan sonra kaydetmek için (repo kökünden):
 
 ```bash
 ros2 run nav2_map_server map_saver_cli -f firescout_navigation/maps/firescout_map --ros-args -p use_sim_time:=true
 ```
+
+> **Dikkat:** bu komut repodaki haritanın üstüne yazar. Sadece denemek için başka bir yere kaydet
+> (ör. `-f /tmp/demo_map`). Repodaki haritayı yeniliyorsan, kaydettikten sonra `firescout_map.yaml`
+> içindeki `origin` **x değerinden 4.8 çıkar**. SLAM haritanın başlangıcını robotun doğduğu (−4.8, 0)
+> noktasına koyar; bu düzeltme olmadan harita koordinatları dünya koordinatlarından 4.8 m kayar ve
+> AMCL başlangıç konumu, hedefler ve engel konumu yanlış yere düşer.
 
 Ayrıntı: [`docs/FINAL_MAPPING.md`](../docs/FINAL_MAPPING.md).
 
@@ -230,8 +240,8 @@ Kullanılan hedefler (`scripts/navigate_goals.py`): G1 Oda B `(4.0, 2.6)`, G2 Od
 | `rqt_tf_tree` görüntüsü | alındı ([`evidence/final/tf_tree/`](../evidence/final/tf_tree/README.md)) |
 | midterm birim testleri (`firescout_fs01/test`) | 101/101 geçti |
 | `sim_mode:=vm` | **test edilmedi** (VM'de denenmeli) |
-| `teleop_twist_keyboard` ile klavyeden sürüş | **test edilmedi** (aynı `/cmd_vel` Twist komutları `ros2 topic pub` ile denendi) |
-| Yeni engelin LiDAR/costmap'te görünmesi | **test edilmedi** (navigasyon aşamasında) |
+| `teleop_twist_keyboard` ile klavyeden sürüş | bu turda test edilmedi; 25–26 Aralık'ta harita teleop ile çıkarıldı ([`docs/FINAL_MAPPING.md`](../docs/FINAL_MAPPING.md)) |
+| Yeni engelin LiDAR/costmap'te görünmesi | bu turda test edilmedi; navigasyon testlerinde geçti ([`evidence/final/navigation/`](../evidence/final/navigation/)) |
 
 ### Entegrasyon (27 Aralık 2026, native, main'e birleşmiş üç parça)
 
@@ -242,4 +252,4 @@ Kullanılan hedefler (`scripts/navigate_goals.py`): G1 Oda B `(4.0, 2.6)`, G2 Od
 | Yeni engel (0.5, −0.35) dünyadayken `navigate_goals.py` B → D → C | üçü de `SUCCEEDED`, recovery yok |
 | `use_sim_time` (AMCL, map_server, controller, planner, bt_navigator, smoother, velocity_smoother, collision_monitor, behavior_server, iki costmap, robot_state_publisher, RViz) | hepsi `True` |
 | Navigasyon modunda TF ağacı (`map → odom` AMCL'den) | [`rqt_tf_tree_navigation_amcl_2026-12-27.png`](../evidence/final/tf_tree/rqt_tf_tree_navigation_amcl_2026-12-27.png) |
-| Rotanın engelden saptığı (RViz görüntüsü) ve yanlış başlangıç testi | bu entegrasyon turunda tekrarlanmadı; Tuana'nın kayıtları `evidence/final/` altında |
+| Rotanın engelden saptığı (RViz görüntüsü) ve yanlış başlangıç testi | demo videosunun kaydında (27 Aralık) tekrarlandı: üç hedef `SUCCEEDED`, yanlış konum (≈ 1 m, 0.5 rad) gerçek konuma yakınsadı. Kareler: `evidence/final/localization/video_*.png`, `evidence/final/navigation/video_*.png`; Tuana'nın test kayıtları aynı klasörlerde |
